@@ -66,9 +66,25 @@ export class TodoService {
     this.saveToLocalStorage(updatedTodos);
   }
 
+  updateTodo(id: number, title: string): void {
+    const todos = this.todosSubject.value;
+    const updatedTodos = todos.map(todo =>
+      todo.id === id ? { ...todo, title } : todo
+    );
+    this.todosSubject.next(updatedTodos);
+    this.saveToLocalStorage(updatedTodos);
+  }
+
   deleteTodo(id: number): void {
     const todos = this.todosSubject.value;
     const updatedTodos = todos.filter(todo => todo.id !== id);
+    this.todosSubject.next(updatedTodos);
+    this.saveToLocalStorage(updatedTodos);
+  }
+
+  clearCompleted(): void {
+    const todos = this.todosSubject.value;
+    const updatedTodos = todos.filter(todo => !todo.completed);
     this.todosSubject.next(updatedTodos);
     this.saveToLocalStorage(updatedTodos);
   }
