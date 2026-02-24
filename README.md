@@ -1,59 +1,90 @@
-# TodoApp
+# Angular Todo App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.3.
+A modern, fully-functional todo application built with Angular, TypeScript, NgModules, and RxJS.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- ✅ Add new todos
+- ✅ Mark todos as complete/incomplete
+- ✅ Delete todos
+- ✅ Filter todos (All, Active, Completed)
+- ✅ Persistent storage using LocalStorage
+- ✅ Clean, responsive UI
+- ✅ Real-time updates with RxJS
 
-```bash
-ng serve
-```
+## Tech Stack
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- **Angular 17** - Modern web framework
+- **TypeScript** - Type-safe JavaScript
+- **NgModules** - Modular architecture
+- **RxJS** - Reactive programming
+- **LocalStorage** - Data persistence
 
-## Code scaffolding
+## Getting Started
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Prerequisites
 
-```bash
-ng generate component component-name
-```
+- Node.js 18+ and npm
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Installation
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Development Server
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Navigate to `http://localhost:4200/` to view the app.
 
-For end-to-end (e2e) testing, run:
+### Build
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+The build artifacts will be stored in the `dist/` directory.
 
-## Additional Resources
+## Project Structure
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```
+src/
+├── app/
+│   ├── components/
+│   │   └── todo-list/         # Main todo list component
+│   ├── models/
+│   │   └── todo.model.ts      # Todo interface
+│   ├── services/
+│   │   └── todo.service.ts    # Todo state management
+│   ├── app.component.*        # Root component
+│   └── app.module.ts          # Root module
+├── styles.css                 # Global styles
+└── index.html                 # Entry HTML
+```
+
+## Architecture
+
+The application follows Angular best practices:
+
+- **Component-based architecture** - Reusable UI components
+- **Service layer** - Business logic and state management
+- **RxJS Observables** - Reactive data flow
+- **TypeScript interfaces** - Type safety
+- **NgModules** - Clear module boundaries
+
+## Future Enhancements
+
+- Edit existing todos
+- Due dates and priorities
+- Categories/tags
+- Search functionality
+- Drag-and-drop reordering
+- Dark mode toggle
+- Backend API integration
+
+---
+
+Built with ❤️ using Angular
