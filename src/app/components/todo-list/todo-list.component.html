@@ -1,0 +1,105 @@
+<div class="todo-container">
+  <h1>📝 Angular Todo App</h1>
+  
+  <div class="add-todo">
+    <input 
+      type="text" 
+      [(ngModel)]="newTodoTitle" 
+      (keyup.enter)="addTodo()"
+      placeholder="What needs to be done?"
+      class="todo-input"
+    />
+    <button (click)="addTodo()" class="btn btn-primary">Add</button>
+  </div>
+
+  <div class="filters">
+    <button 
+      (click)="setFilter('all')" 
+      [class.active]="filter === 'all'"
+      class="btn btn-filter"
+    >
+      All
+    </button>
+    <button 
+      (click)="setFilter('active')" 
+      [class.active]="filter === 'active'"
+      class="btn btn-filter"
+    >
+      Active
+    </button>
+    <button 
+      (click)="setFilter('completed')" 
+      [class.active]="filter === 'completed'"
+      class="btn btn-filter"
+    >
+      Completed
+    </button>
+  </div>
+
+  <ng-container *ngIf="todos$ | async as todos">
+    <div class="todo-stats">
+      <span>{{ getActiveCount(todos) }} active</span>
+      <span>{{ getCompletedCount(todos) }} completed</span>
+      <button 
+        *ngIf="getCompletedCount(todos) > 0"
+        (click)="clearCompleted()" 
+        class="btn btn-clear"
+      >
+        Clear Completed
+      </button>
+    </div>
+
+    <ul class="todo-list">
+      <li *ngFor="let todo of filterTodos(todos)" class="todo-item" [class.completed]="todo.completed">
+        <div class="todo-content">
+          <input 
+            type="checkbox" 
+            [checked]="todo.completed" 
+            (change)="toggleTodo(todo.id)"
+            class="todo-checkbox"
+          />
+          
+          <div *ngIf="editingTodoId !== todo.id" class="todo-text" (dblclick)="startEditing(todo)">
+            <span [class.line-through]="todo.completed">{{ todo.title }}</span>
+            <small class="todo-date">{{ todo.createdAt | date:'short' }}</small>
+          </div>
+
+          <input 
+            *ngIf="editingTodoId === todo.id"
+            type="text"
+            [(ngModel)]="editingTitle"
+            (keyup.enter)="saveEdit(todo.id)"
+            (keyup.escape)="cancelEditing()"
+            (blur)="saveEdit(todo.id)"
+            class="todo-edit-input"
+            autofocus
+          />
+
+          <div class="todo-actions">
+            <button 
+              *ngIf="editingTodoId !== todo.id"
+              (click)="startEditing(todo)" 
+              class="btn btn-edit"
+              title="Edit"
+            >
+              ✏️
+            </button>
+            <button 
+              (click)="deleteTodo(todo.id)" 
+              class="btn btn-delete"
+              title="Delete"
+            >
+              🗑️
+            </button>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div *ngIf="filterTodos(todos).length === 0" class="empty-state">
+      <p *ngIf="filter === 'all'">No todos yet. Add one above! 🎉</p>
+      <p *ngIf="filter === 'active'">No active todos! 🎊</p>
+      <p *ngIf="filter === 'completed'">No completed todos yet. 📋</p>
+    </div>
+  </ng-container>
+</div>
